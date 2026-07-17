@@ -1,0 +1,22 @@
+{
+  "product": "AI Agency Retainer Pricing & Scope Optimizer",
+  "version": "1.0",
+  "date": "2026-07-17",
+  "type": "Landing Page + Python CLI Tool",
+  "standalone_price": 14,
+  "bundle_price": 37,
+  "agency_license_price": 97,
+  "repo": "https://github.com/Tennie321/ai-agency-retainer-pricing-optimizer",
+  "live_url": "https://tennie321.github.io/ai-agency-retainer-pricing-optimizer/",
+  "description": "Python CLI tool + landing page for AI Agency retainer pricing optimization. 5 pricing models, 13 industries, market-adjusted multipliers, interactive builder, professional reports.",
+  "features": [
+    "5 pricing models: Cost-Plus, Value-Based Standard/Premium, Outcome-Based, Competitive Entry",
+    "3 quick presets: Lean, Growing, Enterprise",
+    "Interactive custom builder with team roles and service categories",
+    "Market-adjusted multipliers: 13 industries, 8 company sizes, 4 engagement tiers, 8 locations",
+    "Comprehensive Markdown reports with pricing tiers and strategy recommendations",
+    "CSV & JSON export",
+    "Setup fee amortization analysis",
+    "Zero external dependencies"
+  ]
+}

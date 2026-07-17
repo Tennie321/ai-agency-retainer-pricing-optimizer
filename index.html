@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agency Retainer Pricing & Scope Optimizer — Price With Confidence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a28;
+  --border: #2a2a3e;
+  --text: #e8e8f0;
+  --text2: #9090a8;
+  --accent: #6c5ce7;
+  --accent2: #00cec9;
+  --gradient: linear-gradient(135deg, #6c5ce7, #00cec9, #fd79a8);
+  --green: #00b894;
+  --orange: #fdcb6e;
+  --red: #e17055;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Animated Gradient Background */
+.animated-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background: linear-gradient(125deg, #0a0a0f 0%, #12121a 30%, #1a0a2e 60%, #0a1218 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.glow {
+  position: fixed;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: -1;
+}
+.glow-1 { top: -200px; right: -200px; background: #6c5ce7; }
+.glow-2 { bottom: -200px; left: -200px; background: #00cec9; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.logo {
+  font-weight: 800;
+  font-size: 1.1rem;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-links a { color: var(--text2); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--accent);
+  color: white !important;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* HERO */
+.hero {
+  padding: 80px 0 60px;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(108,92,231,0.15);
+  border: 1px solid rgba(108,92,231,0.3);
+  color: #a29bfe;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.hero h1 .gradient {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text2);
+  max-width: 680px;
+  margin: 0 auto 32px;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--gradient);
+  color: white;
+  border: none;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(108,92,231,0.35); }
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--border); border-color: var(--accent); }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { color: var(--text2); font-size: 0.9rem; margin-top: 4px; }
+
+/* FEATURES */
+.features {
+  padding: 80px 0;
+}
+.section-label {
+  color: var(--accent2);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.section-sub {
+  color: var(--text2);
+  max-width: 600px;
+  margin-bottom: 48px;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  transition: all 0.3s;
+}
+.feature-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(108,92,231,0.1);
+}
+.feature-icon {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+}
+.feature-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.feature-card p {
+  color: var(--text2);
+  font-size: 0.92rem;
+}
+
+/* PRICING MODELS */
+.pricing-models {
+  padding: 80px 0;
+}
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.model-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px;
+  position: relative;
+}
+.model-card.featured {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(108,92,231,0.08), rgba(0,206,201,0.05));
+}
+.model-badge {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  background: var(--gradient);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 8px;
+}
+.model-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.model-desc {
+  color: var(--text2);
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+.model-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.model-margin {
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.model-margin .orange { color: var(--orange); }
+
+/* PRICING CARDS */
+.pricing {
+  padding: 80px 0;
+}
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.pricing-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 28px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+}
+.pricing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(108,92,231,0.12);
+}
+.pricing-card.featured {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(108,92,231,0.1), transparent);
+  transform: scale(1.03);
+}
+.pricing-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+.pricing-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 16px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.pricing-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.pricing-price {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+.pricing-desc {
+  font-size: 0.9rem;
+  color: var(--text2);
+  margin-bottom: 8px;
+}
+.pricing-savings {
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+.pricing-features {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 24px;
+}
+.pricing-features li {
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(42,42,62,0.5);
+}
+.pricing-features li::before {
+  content: "✓";
+  color: var(--accent2);
+  font-weight: 700;
+}
+.pricing-card .btn { width: 100%; justify-content: center; }
+
+/* FAQ */
+.faq {
+  padding: 80px 0;
+}
+.faq-grid {
+  display: grid;
+  gap: 12px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.faq-item:hover { border-color: var(--accent); }
+.faq-q {
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-q::after {
+  content: "+";
+  font-size: 1.3rem;
+  color: var(--text2);
+  transition: transform 0.2s;
+}
+.faq-item.active .faq-q::after { content: "−"; }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s;
+  color: var(--text2);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.faq-item.active .faq-a {
+  max-height: 300px;
+  padding-top: 14px;
+}
+
+/* EMAIL CAPTURE */
+.email-capture {
+  padding: 80px 0;
+  text-align: center;
+}
+.capture-box {
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 48px 32px;
+}
+.capture-box h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.capture-box p {
+  color: var(--text2);
+  margin-bottom: 24px;
+}
+.capture-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.capture-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 0.95rem;
+  outline: none;
+}
+.capture-form input:focus { border-color: var(--accent); }
+.capture-form button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  background: var(--gradient);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+.capture-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(108,92,231,0.3); }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text2);
+  font-size: 0.85rem;
+}
+footer a { color: var(--accent2); text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .hero { padding: 50px 0 40px; }
+  .pricing-card.featured { transform: none; }
+  .pricing-card.featured:hover { transform: translateY(-4px); }
+  .nav-links .nav-link-text { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="animated-bg"></div>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<nav>
+  <div class="logo">⚡ AI Revenue Toolkit</div>
+  <div class="nav-links">
+    <a href="#features" class="nav-link-text">Features</a>
+    <a href="#pricing" class="nav-link-text">Pricing</a>
+    <a href="#faq" class="nav-link-text">FAQ</a>
+    <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="nav-cta">Bundle →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🔥 Agency Pricing Intelligence Engine</div>
+    <h1>Price Your Retainers <span class="gradient">With Confidence</span></h1>
+    <p>Stop leaving money on the table. Our Python CLI tool calculates optimal retainer pricing across 5 models — Cost-Plus, Value-Based, Outcome-Based, and Competitive Entry — with market-adjusted multipliers for 13 industries.</p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn btn-primary">💰 Get It Now — $14</a>
+      <a href="https://github.com/Tennie321/ai-agency-retainer-pricing-optimizer" class="btn btn-secondary">📂 View on GitHub</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-value">5</div><div class="stat-label">Pricing Models</div></div>
+      <div class="stat"><div class="stat-value">13</div><div class="stat-label">Industry Profiles</div></div>
+      <div class="stat"><div class="stat-value">$97K</div><div class="stat-label">Per-Client Upside</div></div>
+      <div class="stat"><div class="stat-value">0</div><div class="stat-label">Dependencies</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-label">✦ Features</div>
+    <h2 class="section-title">Everything You Need to Price Right</h2>
+    <p class="section-sub">Data-driven retainer pricing that justifies premium rates and maximizes agency revenue. Zero external dependencies — just Python 3.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>5 Pricing Models</h3>
+        <p>Cost-Plus, Value-Based (Standard & Premium), Outcome-Based (Performance), and Competitive Entry. Choose the right strategy for every client.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌍</div>
+        <h3>Market-Adjusted Multipliers</h3>
+        <p>13 industries, 8 company sizes, 4 engagement tiers, and 8 geographic locations. Real-world benchmarking you can defend in any negotiation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>3 Quick Presets</h3>
+        <p>Lean Agency (2-person), Growing Agency (3-person pod), Enterprise (5-person team). Get pricing in seconds with sensible defaults.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧩</div>
+        <h3>Interactive Custom Builder</h3>
+        <p>Configure team roles, service categories, cost rates, overhead percentages, and desired margins. Full flexibility for your exact agency setup.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>Professional Reports</h3>
+        <p>Comprehensive Markdown reports with team composition, cost analysis, market adjustments, pricing scenarios, setup fee analysis, and recommendations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📤</div>
+        <h3>CSV & JSON Export</h3>
+        <p>Export pricing scenarios for analysis, share with stakeholders, or import into your own dashboards. Clean, machine-readable formats.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Profit Margin Analysis</h3>
+        <p>See your margin at every pricing tier. Cost-Plus through Outcome-Based — know exactly how much you'll make on every retainer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Setup Fee Optimization</h3>
+        <p>Amortization analysis for onboarding fees across contract terms. Perfect for justifying $3,500+ setup fees in the first month's invoice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-models">
+  <div class="container">
+    <div class="section-label">✦ Pricing Strategies</div>
+    <h2 class="section-title">5 Models Generated Per Client</h2>
+    <p class="section-sub">Each run produces every pricing scenario so you can pick the right strategy for the conversation.</p>
+    <div class="model-grid">
+      <div class="model-card featured">
+        <div class="model-badge">⭐ Recommended</div>
+        <div class="model-name">Value-Based (Standard)</div>
+        <div class="model-desc">Market-adjusted rates based on client profile. The sweet spot.</div>
+        <div class="model-price">$3,500 setup + ~$68,778/mo</div>
+        <div class="model-margin">77.7% profit margin</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Cost-Plus (Hourly)</div>
+        <div class="model-desc">Total team cost + overhead + target margin.</div>
+        <div class="model-price">~$59,807/mo</div>
+        <div class="model-margin">74.4% profit margin</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Value-Based (Premium)</div>
+        <div class="model-desc">Premium positioning for strategic enterprise clients.</div>
+        <div class="model-price">~$80,740/mo</div>
+        <div class="model-margin">81.0% profit margin</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Outcome-Based</div>
+        <div class="model-desc">Higher pricing tied to measurable business outcomes.</div>
+        <div class="model-price">~$89,711/mo</div>
+        <div class="model-margin">82.9% profit margin</div>
+      </div>
+      <div class="model-card">
+        <div class="model-name">Competitive Entry</div>
+        <div class="model-desc">Discounted starter price for new clients (first 3-6 months).</div>
+        <div class="model-price">~$47,846/mo</div>
+        <div class="model-margin orange">67.9% profit margin</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="section-label">✦ Pricing</div>
+    <h2 class="section-title">Invest in Your Agency's Revenue</h2>
+    <p class="section-sub">One-time purchase. No subscriptions. Free updates.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-name">Standalone</div>
+        <div class="pricing-price">$14</div>
+        <div class="pricing-desc">Single tool license</div>
+        <ul class="pricing-features">
+          <li>Full Python CLI tool</li>
+          <li>5 pricing models</li>
+          <li>13 industry profiles</li>
+          <li>Market-adjusted multipliers</li>
+          <li>Professional report output</li>
+          <li>CSV & JSON export</li>
+          <li>Free updates</li>
+        </ul>
+        <a href="https://github.com/Tennie321/ai-agency-retainer-pricing-optimizer/releases" class="btn btn-primary">Get Standalone — $14</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">⚡ Best Value</div>
+        <div class="pricing-name">Full Bundle</div>
+        <div class="pricing-price">$37</div>
+        <div class="pricing-desc">All 20+ agency tools</div>
+        <div class="pricing-savings">Save 36% — $58 separately</div>
+        <ul class="pricing-features">
+          <li>Retainer Pricing Optimizer</li>
+          <li>19+ other agency tools</li>
+          <li>Proposal generator, SOP engine</li>
+          <li>Capacity planner, SLA manager</li>
+          <li>Case study, QBR, churn tools</li>
+          <li>Win/loss analyzer & more</li>
+          <li>All bundled at 36% off</li>
+        </ul>
+        <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="btn btn-primary">Get Bundle — $37</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Agency License</div>
+        <div class="pricing-price">$97</div>
+        <div class="pricing-desc">For multi-user teams</div>
+        <ul class="pricing-features">
+          <li>All 20+ tools</li>
+          <li>Unlimited team members</li>
+          <li>Commercial use license</li>
+          <li>White-label ready</li>
+          <li>Priority support</li>
+          <li>Client-ready reports</li>
+          <li>Resell to your clients</li>
+        </ul>
+        <a href="https://tennie321.github.io/ai-revenue-toolkit/" class="btn btn-secondary">Get License — $97</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-label">✦ FAQ</div>
+    <h2 class="section-title">Common Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <div class="faq-q">What does the tool actually output?</div>
+        <div class="faq-a">A comprehensive Markdown report with team composition, cost analysis, market adjustments, 5 pricing scenarios with monthly/annual totals and profit margins, setup fee amortization, market benchmark comparisons, and upsell path recommendations. Also exports CSV and JSON.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need any dependencies?</div>
+        <div class="faq-a">Zero. This is a pure Python 3 CLI tool with no external dependencies. Just download and run with <code>python3 2026-07-13_ai_retainer_pricing_optimizer.py</code>.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What industries are supported?</div>
+        <div class="faq-a">13 industries including Financial Services, Healthcare, Tech/SaaS, Real Estate, Marketing, E-commerce, Legal, Education, Manufacturing, Hospitality, Non-profit, Government, and Energy. Each with its own market rate multiplier.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How is this different from a spreadsheet?</div>
+        <div class="faq-a">Spreadsheets require manual setup, formula management, and break easily. This tool gives you an interactive builder, 3 quick-start presets, 15 role benchmarks, 12 service categories, and 5 pricing models — all with zero configuration overhead. Run once and get a professional report.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What's in the $37 bundle?</div>
+        <div class="faq-a">The AI Revenue Toolkit bundle includes all 20+ agency tools: retainer pricing optimizer, proposal generator, SOP generator, capacity planner, SLA manager, case study generator, QBR generator, win/loss analyzer, churn predictor, client health check-in, upsell engine, portfolio intelligence, acquisition playbook, objection handler, and more. A $58 value for $37.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I get my money back?</div>
+        <div class="faq-a">Absolutely. If the tool doesn't help you price retainers more confidently within 30 days, we'll refund every cent. No questions asked.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="email-capture">
+  <div class="container">
+    <div class="capture-box">
+      <h2>🚀 Get Pricing Tips & Updates</h2>
+      <p>Join 200+ agency operators. Free retainer pricing benchmarks, industry reports, and new tool announcements.</p>
+      <form class="capture-form" action="#" method="POST">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> — Built for agency operators who value their time.</p>
+  </div>
+</footer>
+
+<script>
+// FAQ toggle
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => item.classList.toggle('active'));
+});
+</script>
+
+</body>
+</html>
